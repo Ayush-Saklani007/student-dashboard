@@ -1,32 +1,29 @@
-import React from 'react';
-import StudentRow from './StudentRow';
+import StudentField from "./StudentField"
 
-export default function StudentTable({ students, onUpdateScore }) {
-  if (students.length === 0) {
-    return <p style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>No students data available.</p>;
-  }
-
-  return (
-    <div className="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>Student Name</th>
-            <th>Score</th>
-            <th>Status</th>
-            <th>Update Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {students.map((student) => (
-            <StudentRow 
-              key={student.id} 
-              student={student} 
-              onUpdateScore={onUpdateScore} 
-            />
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+function StudentTable(props) {
+    return (
+        <div className="studenttable">
+            <div className="studenttable_1">
+                <div>Student Records</div>
+                <div>{props.students.length} Entries</div>
+            </div>
+            <div className="studenttable_2">
+                <div>Name</div>
+                <div>Score</div>
+                <div>Status</div>
+                <div>Update</div>
+            </div>
+            {props.students.map((student, index) => (
+                <StudentField
+                    key={index}
+                    name={student.name}
+                    score={student.score}
+                    index={index}
+                    updateScore={props.updateScore}
+                />
+            ))}
+        </div>
+    )
 }
+
+export default StudentTable

@@ -1,53 +1,46 @@
-import React, { useState } from 'react';
+import { useState } from 'react'
 
-export default function AddStudentForm({ onAddStudent }) {
-  const [name, setName] = useState('');
-  const [score, setScore] = useState('');
+function AddStudentForm(props) {
+    const [name, setName] = useState('')
+    const [score, setScore] = useState('')
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name.trim() || score === '') return;
-    
-    onAddStudent({ name, score });
-    setName('');
-    setScore('');
-  };
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (name.trim() === '' || score === '') return
+        const numScore = Number(score)
+        if (numScore < 0 || numScore > 100) return
+        props.addStudent(name.trim(), numScore)
+        setName('')
+        setScore('')
+    }
 
-  return (
-    <form className="form-container" onSubmit={handleSubmit}>
-      <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>Add New Student</h2>
-      
-      <div className="form-group">
-        <label htmlFor="studentName">Student Name</label>
-        <input
-          id="studentName"
-          type="text"
-          className="form-input"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. John Doe"
-          required
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="studentScore">Score</label>
-        <input
-          id="studentScore"
-          type="number"
-          className="form-input"
-          value={score}
-          onChange={(e) => setScore(e.target.value)}
-          placeholder="e.g. 75"
-          min="0"
-          max="100"
-          required
-        />
-      </div>
-
-      <button type="submit" className="btn" style={{ marginTop: '0.5rem' }}>
-        Add Student
-      </button>
-    </form>
-  );
+    return (
+        <div className="addstudentform">
+            <div className="addstudentform_1">
+                <p>Register Student</p>
+                <p>New Entry</p>
+            </div>
+            <form className="addstudentform_2" onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    placeholder="Student Name"
+                    className="input_name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                />
+                <input
+                    type="number"
+                    placeholder="Score (0-100)"
+                    max={100}
+                    min={0}
+                    className="input_score"
+                    value={score}
+                    onChange={(e) => setScore(e.target.value)}
+                />
+                <button type="submit" className="input_add"> +Add </button>
+            </form>
+        </div>
+    )
 }
+
+export default AddStudentForm

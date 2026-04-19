@@ -1,8 +1,10 @@
-export default function Header() {
-  return (
-    <header className="header">
-      <h1>Student Scoreboard</h1>
-      <p>Manage and track student performance</p>
-    </header>
-  );
+function Header(){
+    return(
+        <div className="header">
+            <h4>Academic Terminal</h4>
+            <h1>Students ScoreBoard</h1>
+
+        </div>
+    )
 }
+export default Header

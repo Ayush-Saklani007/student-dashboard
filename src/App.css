@@ -1,0 +1,204 @@
+/* App */
+
+
+
+/* Header */
+
+.header h4{
+  color: #755e5e;
+  margin: 10px;
+  margin-bottom: 0px;
+}
+.header h1{
+  color: #ead9d9;
+  margin: 10px;
+  margin-top: 0px;
+}
+
+
+
+
+/* AddStudentForm */
+
+.addstudentform{
+  background-color: #ab8484;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ead9d9;
+  margin-bottom: 20px;
+}
+
+.addstudentform_1{
+  display: flex;
+  justify-content: space-between;
+  border: 2px solid;
+  border-bottom: 0px;
+  padding: 0px 10px 0px 10px; 
+}
+.addstudentform_1 p{
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.addstudentform_2{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border: 1px solid;
+  
+}
+
+input{
+  height: 40px;
+  padding: 0px 10px 0px 10px;
+  background-color: #ab8484;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+}
+.input_name{
+  flex:3;
+  font-weight: 800;
+}
+.input_score{
+  flex:2;
+  font-weight: 800;
+}
+.input_add{
+  flex:1;
+  background-color: #ab8484;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+  font-weight: 800;
+  cursor: pointer;
+}
+.input_add:hover {
+  background-color: #5a4040;
+}
+
+
+/* StudentRow */
+
+.studentrow {
+  background-color: #ab8484;
+  display: flex;
+  border: 1px solid #ead9d9;
+  margin-bottom: 20px;
+}
+
+.studentrow_1, .studentrow_2, .studentrow_3{
+  flex:1;
+  padding: 0px 10px 0px 10px;
+  background-color: #ab8484;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.total, .passed, .avg_score{
+  font-weight: 900;
+  font-size: 25px;
+  margin: 0px 10px 8px 10px;
+}
+
+
+
+/* StudentTable */
+
+.studenttable{
+  background-color: #ab8484;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ead9d9;
+  margin-bottom: 20px;
+}
+
+.studenttable_1{
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #ab8484;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.studenttable_2{
+  display: flex;
+  padding: 10px;
+  background-color: #7f5e5e;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+
+
+/* StudentField */
+
+.studentfield{
+  display: flex;
+  padding: 10px;
+  background-color: #ab8484;
+  border: 1px solid;
+  color: rgb(20, 0, 0);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.studenttable_2 div, .studentfield div {
+  flex:1;
+}
+
+
+
+/* Pass / Fail color coding */
+
+.pass {
+  color: #4caf50;
+  font-weight: 900;
+}
+
+.fail {
+  color: #f44336;
+  font-weight: 900;
+}
+
+
+
+/* Update score input inside StudentField */
+
+.update_cell {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.update_input {
+  width: 60px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #7f5e5e;
+  border: 1px solid #ead9d9;
+  color: #ead9d9;
+  border-radius: 3px;
+}
+
+.update_btn {
+  height: 28px;
+  width: 32px;
+  background-color: #7f5e5e;
+  border: 1px solid #ead9d9;
+  color: #ead9d9;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.update_btn:hover {
+  background-color: #5a4040;
+}

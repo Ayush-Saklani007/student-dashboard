@@ -1,44 +1,26 @@
-import React, { useState } from 'react';
+function StudentRow(props) {
+    const total = props.students.length
+    const passed = props.students.filter((s) => s.score >= 40).length
+    const avgScore = total > 0
+        ? (props.students.reduce((sum, s) => sum + s.score, 0) / total).toFixed(1)
+        : 0
 
-export default function StudentRow({ student, onUpdateScore }) {
-  const [newScore, setNewScore] = useState(student.score);
-
-  const handleUpdate = () => {
-    if (newScore !== '' && !isNaN(newScore)) {
-      onUpdateScore(student.id, newScore);
-    }
-  };
-
-  const isPass = student.score >= 40;
-
-  return (
-    <tr>
-      <td>
-        <div style={{ fontWeight: '500' }}>{student.name}</div>
-      </td>
-      <td>
-        <span style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>{student.score}</span>
-      </td>
-      <td>
-        <span className={`status-badge ${isPass ? 'status-pass' : 'status-fail'}`}>
-          {isPass ? 'Pass' : 'Fail'}
-        </span>
-      </td>
-      <td>
-        <div className="score-update-container">
-          <input
-            type="number"
-            className="score-input"
-            value={newScore}
-            onChange={(e) => setNewScore(e.target.value)}
-            min="0"
-            max="100"
-          />
-          <button className="btn btn-small" onClick={handleUpdate}>
-            Update
-          </button>
+    return (
+        <div className="studentrow">
+            <div className="studentrow_1">
+                <p>Total</p>
+                <p className="total">{total}</p>
+            </div>
+            <div className="studentrow_2">
+                <p>Passed</p>
+                <p className="passed">{passed}</p>
+            </div>
+            <div className="studentrow_3">
+                <p>Avg Score</p>
+                <p className="avg_score">{avgScore}</p>
+            </div>
         </div>
-      </td>
-    </tr>
-  );
+    )
 }
+
+export default StudentRow
